@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Practice Layouts</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fb;
+            padding: 20px;
+        }
+
+        /* Overall Grid Layout */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Common Card Styles */
+        .section-card {
+            background-color: #f3f6fa;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #e1e5eb;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0b1a30;
+            margin-bottom: 15px;
+        }
+
+        .box-container {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 20px;
+            min-height: 120px;
+        }
+
+        /* Common Item Styles */
+        .item {
+            padding: 15px 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 4px;
+            color: #000;
+        }
+        
+        .red { background-color: #ff9b9b; }
+        .blue { background-color: #a0c4ff; }
+        .green { background-color: #a8e6cf; }
+        .yellow { background-color: #ffe180; }
+        .purple { background-color: #dcd3ff; }
+        .orange { background-color: #ffd8b1; }
+        .pink { background-color: #ffb7b2; }
+        .teal { background-color: #bcf5f1; }
+        .peach { background-color: #ffdac1; }
+
+        /* 1. Center Items Horizontally */
+        .flex-center-hz {
+            display: flex;
+            justify-content: center; /* Centers horizontally */
+            gap: 15px;
+        }
+
+        /* 2. Space Between Items */
+        .flex-space-between {
+            display: flex;
+            justify-content: space-between; /* Pushes items to edges */
+        }
+
+        /* 3. Center Items Vertically and Horizontally */
+        .flex-center-both {
+            display: flex;
+            justify-content: center; /* Horizontal center */
+            align-items: center; /* Vertical center */
+            height: 200px; /* Needs height for vertical alignment to show */
+            gap: 15px;
+        }
+
+        /* 4. Flex Direction Column */
+        .flex-column {
+            display: flex;
+            flex-direction: column; /* Stacks top to bottom */
+            gap: 10px;
+        }
+        .flex-column .item { width: 100%; }
+
+        /* 5. Flex Wrap - Product Cards */
+        .flex-wrap {
+            display: flex;
+            flex-wrap: wrap; /* Allows items to flow to next line */
+            gap: 15px;
+        }
+        .flex-wrap .item { width: calc(25% - 12px); padding: 30px 10px; }
+
+        /* 6. Navigation Bar */
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0d213b;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 6px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* 7. Student Dashboard */
+        .dashboard-container {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+        }
+        .dash-card {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+        .dash-card h3 { font-size: 24px; margin-top: 10px; }
+
+        /* 8. Flex Grow */
+        .flex-grow-container {
+            display: flex;
+            height: 100px;
+        }
+        .grow-1 { flex-grow: 1; } /* Takes up remaining space */
+        .grow-container-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* 9. Flex Order */
+        .flex-order {
+            display: flex;
+            gap: 15px;
+        }
+        /* Changing visual order without changing HTML structure */
+        .order-1 { order: 1; } 
+        .order-2 { order: 2; }
+        .order-3 { order: 3; }
+        .order-4 { order: 4; }
+
+        /* 10. Profile Card */
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: #ebeaf6;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #d2d0eb;
+        }
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #ccc;
+        }
+        .profile-info h3 { margin-bottom: 5px; }
+        .profile-info p { color: #555; font-size: 14px; margin-bottom: 3px; }
+    </style>
+</head>
+<body>
+
+<div class="grid-layout">
+    
+    <!-- 1. Center Items Horizontally -->
+    <div class="section-card">
+        <div class="section-title">1. Center Items Horizontally</div>
+        <div class="box-container flex-center-hz">
+            <div class="item red">Item 1</div>
+            <div class="item blue">Item 2</div>
+            <div class="item green">Item 3</div>
+        </div>
+    </div>
+
+    <!-- 2. Space Between Items -->
+    <div class="section-card">
+        <div class="section-title">2. Space Between Items</div>
+        <div class="box-container flex-space-between">
+            <div class="item red">HTML</div>
+            <div class="item blue">CSS</div>
+            <div class="item green">JavaScript</div>
+            <div class="item yellow">React</div>
+        </div>
+    </div>
+
+    <!-- 3. Center Items Vertically and Horizontally -->
+    <div class="section-card">
+        <div class="section-title">3. Center Items Vertically and Horizontally</div>
+        <div class="box-container flex-center-both">
+            <div class="item red">Box 1</div>
+            <div class="item blue">Box 2</div>
+            <div class="item green">Box 3</div>
+        </div>
+    </div>
+
+    <!-- 4. Flex Direction Column -->
+    <div class="section-card">
+        <div class="section-title">4. Flex Direction Column</div>
+        <div class="box-container flex-column">
+            <div class="item purple">Home</div>
+            <div class="item blue">About</div>
+            <div class="item green">Services</div>
+            <div class="item orange">Contact</div>
+        </div>
+    </div>
+
+    <!-- 5. Flex Wrap - Product Cards -->
+    <div class="section-card" style="grid-column: span 2;">
+        <div class="section-title">5. Flex Wrap – Product Cards</div>
+        <div class="box-container flex-wrap">
+            <div class="item pink">Product 1</div>
+            <div class="item blue">Product 2</div>
+            <div class="item green">Product 3</div>
+            <div class="item yellow">Product 4</div>
+            <div class="item purple">Product 5</div>
+            <div class="item pink">Product 6</div>
+            <div class="item teal">Product 7</div>
+            <div class="item peach">Product 8</div>
+        </div>
+    </div>
+
+    <!-- 6. Navigation Bar -->
+    <div class="section-card" style="grid-column: span 2;">
+        <div class="section-title">6. Navigation Bar</div>
+        <div class="navbar-container">
+            <h2>MyWebsite</h2>
+            <div class="nav-links">
+                <span>Home</span>
+                <span>Courses</span>
+                <span>About</span>
+                <span>Contact</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Student Dashboard -->
+    <div class="section-card" style="grid-column: span 2;">
+        <div class="section-title">7. Student Dashboard</div>
+        <div class="dashboard-container">
+            <div class="dash-card blue">Total Students <h3>120</h3></div>
+            <div class="dash-card green">Courses <h3>8</h3></div>
+            <div class="dash-card yellow">Assignments <h3>24</h3></div>
+            <div class="dash-card pink">Attendance <h3>92%</h3></div>
+        </div>
+    </div>
+
+    <!-- 8. Flex Grow -->
+    <div class="section-card">
+        <div class="section-title">8. Flex Grow</div>
+        <div class="box-container flex-grow-container">
+            <div class="grow-container-item pink" style="padding: 0 20px;">Box 1</div>
+            <div class="grow-container-item blue grow-1">Box 2</div>
+            <div class="grow-container-item green" style="padding: 0 20px;">Box 3</div>
+        </div>
+    </div>
+
+    <!-- 9. Flex Order -->
+    <div class="section-card">
+        <div class="section-title">9. Flex Order</div>
+        <div class="box-container flex-order">
+            <div class="item blue order-4">Box 4</div>
+            <div class="item pink order-2">Box 2</div>
+            <div class="item green order-1">Box 1</div>
+            <div class="item yellow order-3">Box 3</div>
+        </div>
+    </div>
+
+    <!-- 10. Profile Card -->
+    <div class="section-card">
+        <div class="section-title">10. Profile Card</div>
+        <div class="profile-card">
+            <div class="profile-img"></div>
+            <div class="profile-info">
+                <h3>Ankit Mohanty</h3>
+                <p>B.Tech Computer Science</p>
+                <p>Semester 1</p>
+                <p>mohantyankit27@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
